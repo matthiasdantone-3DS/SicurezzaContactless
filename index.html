@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sicurezza Contactless</title>
+  <meta name="description" content="App che controlla la sicurezza degli oggetti contactless (carte, badge, portachiavi, tag NFC) e spiega come proteggerli.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🛡️</span>
+      <div>
+        <h1>Sicurezza Contactless</h1>
+        <p class="subtitle">Controlla e proteggi i tuoi oggetti senza contatto</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Navigazione principale">
+      <button class="nav-btn active" data-view="home">Home</button>
+      <button class="nav-btn" data-view="quiz">Test</button>
+      <button class="nav-btn" data-view="learn">Impara</button>
+      <button class="nav-btn" data-view="account">Account</button>
+    </nav>
+  </header>
+
+  <main id="app" class="container">
+    <!-- Home -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h2>Proteggi carte, badge e tag NFC</h2>
+        <p>Questo sito ti aiuta a capire quanto sono sicuri gli oggetti contactless che usi ogni giorno e ti dà consigli pratici per proteggerli.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-go="quiz">Inizia il test</button>
+          <button class="btn secondary" data-go="learn">Come funziona</button>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h3>💳 Carte di pagamento</h3>
+          <p>Transazioni rapide senza PIN fino a un certo importo. Rischio di uso non autorizzato se la carta viene persa.</p>
+        </article>
+        <article class="card">
+          <h3>🪪 Badge e tessere</h3>
+          <p>Accesso a uffici e scuole. Possono essere clonati o usati da chi li trova.</p>
+        </article>
+        <article class="card">
+          <h3>🔑 Portachiavi e tag NFC</h3>
+          <p>Aprono porte, avviano auto, identificano oggetti. Facili da copiare se non protetti.</p>
+        </article>
+        <article class="card">
+          <h3>📱 Telefono e smartwatch</h3>
+          <p>Pagano e aprono porte. Il rischio dipende da PIN, blocco schermo e impostazioni NFC.</p>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>Nota:</strong> l'account è facoltativo e funziona solo in questo browser (demo locale). Le password sono salvate solo come hash (bcrypt). Non inserire password reali o importanti.
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="view-quiz" class="view">
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- Learn -->
+    <section id="view-learn" class="view">
+      <article class="learn">
+        <h2>Come funziona il contactless</h2>
+        <p>Gli oggetti contactless usano onde radio a corto raggio (NFC, 13,56 MHz) per comunicare con un lettore. La distanza è di pochi centimetri. Il lettore invia energia all'oggetto, che risponde con i suoi dati.</p>
+
+        <h3>Rischi principali</h3>
+        <ul>
+          <li><strong>Uso non autorizzato:</strong> chi trova la carta può pagare piccoli importi senza PIN.</li>
+          <li><strong>Clonazione:</strong> alcuni badge e tag possono essere copiati con lettori economici.</li>
+          <li><strong>Relay attack:</strong> due malintenzionati inoltrano il segnale tra carta e terminale, anche a distanza.</li>
+          <li><strong>Sorveglianza:</strong> i tag NFC possono essere letti da chiunque passi vicino.</li>
+        </ul>
+
+        <h3>Come proteggersi</h3>
+        <ul>
+          <li>Usa una custodia schermata (RFID-blocking) quando non paghi.</li>
+          <li>Tieni gli oggetti in tasca anteriore o in borsa chiusa.</li>
+          <li>Attiva le notifiche per ogni transazione e controlla l'estratto conto.</li>
+          <li>Imposta un limite di spesa giornaliero basso.</li>
+          <li>Disabilita NFC sul telefono quando non serve.</li>
+          <li>Non condividere badge o portachiavi.</li>
+          <li>Sappi come bloccare subito carta e account in caso di furto.</li>
+          <li>Non lasciare mai gli oggetti incustoditi.</li>
+        </ul>
+
+        <h3>Per gli studenti</h3>
+        <p>Matthias Dantone, Istituto Tecnico Buonarroti di Trento. Questa app è un progetto didattico per sensibilizzare all'uso sicuro del contactless.</p>
+      </article>
+    </section>
+
+    <!-- Account -->
+    <section id="view-account" class="view">
+      <div id="account-container"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Sicurezza Contactless · Progetto didattico · Istituto Tecnico Buonarroti di Trento</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
